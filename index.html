@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>المستودع — إدارة المستودعات والمخزون</title>
+  <meta name="description" content="سجّل ما يدخل وما يخرج بالمسح أو الصوت، واعرف ماذا ينقصك قبل أن ينفد — بالعربية بالكامل وحتى دون إنترنت." />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="canonical" href="https://maherkhtab.github.io/almustawda/" />
+
+  <!-- معاينة الرابط في واتساب وفيسبوك وتيليجرام وX: هذه الصفحة لا تنام، فالمعاينة تظهر دائماً -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_SA" />
+  <meta property="og:site_name" content="المستودع" />
+  <meta property="og:title" content="المستودع — نظام إدارة المستودعات والمخزون" />
+  <meta property="og:description" content="سجّل ما يدخل وما يخرج بالمسح أو الصوت، واعرف ماذا ينقصك قبل أن ينفد — بالعربية بالكامل وحتى دون إنترنت." />
+  <meta property="og:url" content="https://maherkhtab.github.io/almustawda/" />
+  <meta property="og:image" content="https://maherkhtab.github.io/almustawda/assets/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="المستودع — مخزنك كله في مكانه، بضغطة واحدة" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="المستودع — نظام إدارة المستودعات والمخزون" />
+  <meta name="twitter:description" content="سجّل ما يدخل وما يخرج بالمسح أو الصوت، واعرف ماذا ينقصك قبل أن ينفد — بالعربية بالكامل وحتى دون إنترنت." />
+  <meta name="twitter:image" content="https://maherkhtab.github.io/almustawda/assets/og-cover.jpg" />
+
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/apple-icon.png" />
+  <!-- النظام نفسه: اتصال مبكر يختصر ثواني عند الانتقال إليه -->
+  <link rel="preconnect" href="https://warehouse-l0k6.onrender.com" />
+  <link rel="preload" href="assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin />
+
+  <style>
+    /* IBM Plex Sans Arabic (ترخيص OFL في assets/fonts) — عائلة واحدة: الحروف العربية من ملف، واللاتينية من آخر */
+    @font-face { font-family: "Plex"; src: url("assets/fonts/plex-arabic-400.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2E41; }
+    @font-face { font-family: "Plex"; src: url("assets/fonts/plex-arabic-600.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2E41; }
+    @font-face { font-family: "Plex"; src: url("assets/fonts/plex-arabic-700.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2E41; }
+    @font-face { font-family: "Plex"; src: url("assets/fonts/plex-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF; }
+    @font-face { font-family: "Plex"; src: url("assets/fonts/plex-latin-600.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF; }
+    @font-face { font-family: "Plex"; src: url("assets/fonts/plex-latin-700.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF; }
+
+    :root {
+      --ink-950: #0a0f1c; --ink-900: #111827; --ink-800: #1b2436; --ink-600: #3a475f; --ink-500: #5f6b80;
+      --ink-400: #8b95aa; --ink-300: #b4bccb; --ink-100: #eceef3; --canvas: #f6f4ef;
+      --brand-300: #5eead4; --brand-400: #2dd4bf; --brand-500: #0d9488; --brand-600: #0f766e;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-card: 0 1px 2px rgb(15 23 42 / 0.03), 0 12px 32px -18px rgb(15 23 42 / 0.16);
+      --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.06), 0 16px 32px -16px rgb(15 23 42 / 0.22);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; } /* وإلا تغلب display الأزرار على السمة hidden */
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--canvas); color: var(--ink-900);
+      font-family: "Plex", "Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif;
+      line-height: 1.7; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+    }
+    img { max-width: 100%; }
+    .ltr { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+    .wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1rem; }
+    :focus-visible { outline: 2px solid var(--brand-500); outline-offset: 3px; border-radius: 0.5rem; }
+
+    /* الرأس */
+    .top { display: flex; align-items: center; gap: 0.75rem; min-height: 4rem; padding-block: 0.5rem; }
+    .brand { display: flex; align-items: center; gap: 0.625rem; color: inherit; text-decoration: none; }
+    .brand img { width: 2.25rem; height: 2.25rem; flex: none; }
+    .brand b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+    .brand small { display: block; font-size: 0.75rem; color: var(--ink-500); line-height: 1.4; }
+    .top .signin {
+      margin-inline-start: auto; display: inline-flex; align-items: center; min-height: 2.75rem;
+      padding-inline: 0.875rem; border-radius: 0.75rem; font-size: 0.875rem; color: var(--ink-600);
+      text-decoration: none; transition: background-color 150ms;
+    }
+    .top .signin:hover { background: rgb(17 24 39 / 0.05); color: var(--ink-900); }
+
+    /* البطل الداكن */
+    .hero {
+      position: relative; overflow: hidden; background: var(--ink-950); color: #fff;
+      margin-inline: -1rem; padding: 3rem 1rem 1rem;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; opacity: 0.6; pointer-events: none;
+      background-image: linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .hero::after {
+      content: ""; position: absolute; top: -8rem; inset-inline-end: -8rem; width: 28rem; height: 28rem;
+      border-radius: 50%; background: rgb(45 212 191 / 0.2); filter: blur(64px); pointer-events: none;
+    }
+    .hero > * { position: relative; z-index: 1; }
+    .hero-grid { display: grid; gap: 1.5rem; }
+    h1 { margin: 0; font-size: 2.1rem; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+    h1 em { font-style: normal; color: var(--brand-300); }
+    .lede { margin: 0; max-width: 58ch; font-size: 1rem; line-height: 1.8; color: var(--ink-300); }
+    .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem;
+      padding-inline: 1.5rem; border: 0; border-radius: 0.75rem; font: inherit; font-size: 0.9375rem; font-weight: 600;
+      text-decoration: none; cursor: pointer; transition: transform 150ms var(--ease), background-color 150ms;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-glow { background: var(--brand-400); color: var(--ink-950); box-shadow: 0 0 0 1px rgb(45 212 191 / 0.35), 0 0 32px -4px rgb(45 212 191 / 0.45); }
+    .btn-glow:hover { background: var(--brand-300); }
+    .btn-line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15); }
+    .btn-line:hover { background: rgb(255 255 255 / 0.05); }
+    .btn-solid { background: var(--brand-600); color: #fff; }
+    .btn-solid:hover { background: var(--brand-500); }
+    .btn-quiet { background: transparent; color: var(--ink-600); box-shadow: inset 0 0 0 1px rgb(17 24 39 / 0.1); }
+    .btn-quiet:hover { background: rgb(17 24 39 / 0.04); }
+    .fine { margin: 1rem 0 0; font-size: 0.75rem; color: var(--ink-400); }
+    .shot { margin: 2.5rem 0 0; border-radius: 1.25rem; overflow: hidden; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06); }
+    .shot img { display: block; width: 100%; height: auto; }
+
+    /* الأقسام */
+    section.block { margin-top: 5rem; }
+    .head { max-width: 40rem; }
+    h2 { margin: 0; font-size: 1.75rem; line-height: 1.3; font-weight: 700; }
+    .head p { margin: 0.5rem 0 0; color: var(--ink-600); }
+    .cards { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; }
+    .card { background: #fff; border-radius: 1rem; padding: 1.25rem; box-shadow: var(--shadow-card), 0 0 0 1px rgb(17 24 39 / 0.04); }
+    .eyebrow { font-size: 0.75rem; font-weight: 600; color: var(--brand-600); }
+    .card h3 { margin: 0.25rem 0 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.5; }
+    .card p { margin: 0.375rem 0 0; font-size: 0.875rem; color: var(--ink-600); line-height: 1.8; }
+    .steps { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; counter-reset: step; }
+    .step { display: flex; gap: 0.875rem; align-items: flex-start; background: #fff; border-radius: 1rem; padding: 1.125rem 1.25rem; box-shadow: var(--shadow-card), 0 0 0 1px rgb(17 24 39 / 0.04); }
+    .step::before {
+      counter-increment: step; content: counter(step); flex: none; display: grid; place-items: center;
+      width: 2rem; height: 2rem; border-radius: 50%; background: rgb(15 118 110 / 0.1); color: var(--brand-600);
+      font-weight: 700; font-size: 0.875rem; font-variant-numeric: tabular-nums;
+    }
+    .step b { display: block; font-weight: 600; }
+    .step span { display: block; margin-top: 0.125rem; font-size: 0.875rem; color: var(--ink-600); }
+    .closing {
+      margin-top: 5rem; display: grid; gap: 1.25rem; align-items: center; background: #fff; border-radius: 1.5rem;
+      padding: 1.75rem 1.25rem; box-shadow: var(--shadow-card), 0 0 0 1px rgb(17 24 39 / 0.04);
+    }
+    .closing p { margin: 0.375rem 0 0; color: var(--ink-600); font-size: 0.9375rem; }
+    footer { margin-top: 3rem; padding-block: 2rem calc(2rem + env(safe-area-inset-bottom)); font-size: 0.8125rem; color: var(--ink-500); border-top: 1px solid rgb(17 24 39 / 0.06); }
+
+    @media (min-width: 640px) {
+      .wrap { padding-inline: 1.5rem; }
+      .hero { margin-inline: 0; margin-top: 0.5rem; border-radius: 2rem; padding: 4rem 2.5rem 2.5rem; }
+      h1 { font-size: 3rem; line-height: 1.12; }
+      .lede { font-size: 1.125rem; }
+      .cards, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .closing { grid-template-columns: minmax(0, 1fr) auto; padding: 2rem 2.25rem; }
+      h2 { font-size: 2rem; }
+    }
+    @media (min-width: 1024px) {
+      .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; gap: 3rem; }
+      h1 { font-size: 3.4rem; }
+      .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    /* نافذة التجهيز: تظهر فقط إن ضغط الزائر والنظام ما زال يستيقظ */
+    .wake {
+      position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1.25rem;
+      background: rgb(246 244 239 / 0.86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .wake[hidden] { display: none; }
+    .wake-panel {
+      width: 100%; max-width: 26rem; background: #fff; border-radius: 1.5rem; padding: 1.75rem 1.5rem 1.5rem;
+      box-shadow: var(--shadow-lift), 0 0 0 1px rgb(17 24 39 / 0.05); animation: rise 280ms var(--ease) both;
+    }
+    .wake-panel:focus { outline: none; }
+    .wake-panel img { width: 3rem; height: 3rem; display: block; }
+    .wake-panel h2 { margin-top: 1rem; font-size: 1.375rem; }
+    .wake-panel p { margin: 0.5rem 0 0; color: var(--ink-600); font-size: 0.9375rem; }
+    .bar { position: relative; height: 0.375rem; margin-top: 1.5rem; border-radius: 99px; background: var(--ink-100); overflow: hidden; }
+    .bar span { position: absolute; inset-block: 0; inset-inline-start: 0; width: 40%; border-radius: inherit; background: var(--brand-500); animation: slide 1.4s var(--ease) infinite; }
+    .wake.is-ready .bar span { width: 100%; animation: none; transform: none; }
+    .wake-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .wake-actions .btn { min-height: 2.75rem; padding-inline: 1.125rem; font-size: 0.875rem; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes slide { from { transform: translateX(110%); } to { transform: translateX(-260%); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .top .signin { transition: none; }
+      .btn:active { transform: none; }
+      .wake-panel { animation: none; }
+      .bar span { width: 100%; animation: none; opacity: 0.35; }
+      .wake.is-ready .bar span { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./" aria-label="المستودع — الصفحة الرئيسية">
+        <img src="assets/icon.svg" width="36" height="36" alt="" />
+        <span><b>المستودع</b><small>إدارة المستودعات والمخزون</small></span>
+      </a>
+      <a class="signin" href="https://warehouse-l0k6.onrender.com/login" data-app>تسجيل الدخول</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <h1 id="hero-title">كل قطعة في مستودعك، <em>في مكانها الصحيح</em>.</h1>
+          <div>
+            <p class="lede">استلم وسكّن واصرف واجرد بالمسح أو بالصوت، حتى دون إنترنت — بدفتر قيد مزدوج لا يسمح لرصيد أن يتغير بلا حركة مسجلة.</p>
+            <div class="ctas">
+              <a class="btn btn-glow" href="https://warehouse-l0k6.onrender.com/signup" data-app>ابدأ تجربتك الآن</a>
+              <a class="btn btn-line" href="https://warehouse-l0k6.onrender.com/login" data-app>تسجيل الدخول</a>
+            </div>
+            <p class="fine">تجربة كاملة الميزات لمدة 10 أيام · مستودع جاهز بالبيانات بنقرة واحدة</p>
+          </div>
+        </div>
+        <figure class="shot">
+          <img src="assets/warehouse-live.webp" width="1632" height="1136" alt="المستودع التجريبي بثلاثة أبعاد: مناطق تخزين مرصوصة بالمنصات، عمال ورافعات، شاحنة عند بوابة الشحن، وأرقام الوارد والصادر من الدفتر" fetchpriority="high" />
+        </figure>
+      </section>
+
+      <section class="block" aria-labelledby="features-title">
+        <div class="head">
+          <h2 id="features-title">الميزات</h2>
+          <p>كل ما تراه هنا يعمل بالفعل في النظام، وبنفس بيانات المستودع التجريبي الذي تحصل عليه.</p>
+        </div>
+        <ul class="cards">
+          <li class="card"><span class="eyebrow">المسح</span><h3>امسح وانتهِ</h3><p>قارئ <span class="ltr">USB</span> أو كاميرا الهاتف: باركود الصنف أو رمز الرف يملأ الحقول فوراً، ويعمل دون إنترنت.</p></li>
+          <li class="card"><span class="eyebrow">الصوت</span><h3>قلها بالعربية</h3><p>جملة واحدة تكفي لتعبئة الحركة. تعرض ما فهمه النظام وتؤكد قبل الحفظ.</p></li>
+          <li class="card"><span class="eyebrow">دون اتصال</span><h3>الشبكة انقطعت؟ تابع العمل</h3><p>الحركات تُحفظ على الجهاز وتُرسل تلقائياً عند عودة الاتصال، دون تكرار أبداً.</p></li>
+          <li class="card"><span class="eyebrow">القيد المزدوج</span><h3>كل قطعة لها مصدر ووجهة</h3><p>لا رصيد يُعدَّل يدوياً. كل حركة من موقع إلى موقع، والدفتر يتوازن دائماً.</p></li>
+          <li class="card"><span class="eyebrow">إعادة الطلب</span><h3>اعرف قبل أن ينفد</h3><p>حد لكل صنف، وتنبيه حين يصل إليه مع كمية مقترحة وزر استلام جاهز.</p></li>
+          <li class="card"><span class="eyebrow">الملصقات والتقارير</span><h3>اطبع، صدّر، شارك</h3><p><span class="ltr">EAN-13</span> و<span class="ltr">Code 128</span> و<span class="ltr">QR</span> و<span class="ltr">GS1-128</span> على طابعة حرارية أو <span class="ltr">A4</span>، وتقرير مخزون مطبوع وتصدير <span class="ltr">CSV</span>.</p></li>
+        </ul>
+      </section>
+
+      <section class="block" aria-labelledby="how-title">
+        <div class="head">
+          <h2 id="how-title">كيف يعمل</h2>
+          <p>أربع حركات تغطي يوم المستودع كله، وكل واحدة تُسجَّل في الدفتر بطرفيها.</p>
+        </div>
+        <ol class="steps">
+          <li class="step"><div><b>استلم</b><span>من المورد إلى منطقة الاستلام بالمسح.</span></div></li>
+          <li class="step"><div><b>سكّن</b><span>انقل إلى الرف أو الخانة، والدفتر يسجل الطرفين.</span></div></li>
+          <li class="step"><div><b>اصرف</b><span>من الرف للعميل، والرصيد يتحدث لحظياً.</span></div></li>
+          <li class="step"><div><b>اجرد</b><span>اكتب ما عددته، ويُسجَّل الفرق وحده كحركة.</span></div></li>
+        </ol>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div>
+          <h2 id="closing-title">جرّبه على مستودع جاهز بالبيانات</h2>
+          <p>تجربة كاملة الميزات لمدة 10 أيام، بالعربية بالكامل.</p>
+        </div>
+        <a class="btn btn-solid" href="https://warehouse-l0k6.onrender.com/signup" data-app>ابدأ تجربتك الآن</a>
+      </section>
+    </main>
+
+    <footer>المستودع · إدارة المستودعات والمخزون</footer>
+  </div>
+
+  <div class="wake" id="wake" hidden>
+    <div class="wake-panel" role="dialog" aria-modal="true" aria-labelledby="wake-title" aria-describedby="wake-desc" tabindex="-1">
+      <img src="assets/icon.svg" width="48" height="48" alt="" />
+      <h2 id="wake-title">نجهّز النظام لك</h2>
+      <p id="wake-desc" aria-live="polite">يستغرق ذلك عادةً أقل من دقيقة عند أول دخول. ستنتقل تلقائياً فور جاهزيته، فلا حاجة للضغط مرة أخرى.</p>
+      <div class="bar" aria-hidden="true"><span></span></div>
+      <div class="wake-actions">
+        <button class="btn btn-quiet" type="button" id="wake-cancel">إلغاء</button>
+        <a class="btn btn-solid" id="wake-go" href="#" hidden>افتح الآن على أي حال</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // النظام مستضاف على خطة مجانية تنام بعد 15 دقيقة بلا زيارات، ويحتاج قرابة دقيقة ليستيقظ.
+    // هذه الصفحة (على استضافة لا تنام) توقظه في الخلفية فور فتحها، فإن ضغط الزائر قبل جاهزيته رأى نافذة
+    // عربية بهوية المستودع بدل صفحة الانتظار الإنجليزية، ثم ينتقل وحده عند الجاهزية.
+    (function () {
+      var APP = "https://warehouse-l0k6.onrender.com";
+      // صورة صغيرة عامة من النظام: لا يكتمل تحميلها إلا من النظام نفسه وهو مستيقظ
+      // (صفحة الانتظار HTML وليست صورة، فتفشل وتُعاد المحاولة).
+      var PING = APP + "/apple-icon.png";
+      var FRESH_MS = 10 * 60 * 1000; // ينام بعد 15 دقيقة؛ بعد 10 دقائق نتحقق من جديد
+      var ATTEMPT_MS = 25000;
+      var RETRY_MS = 2500;
+
+      var readyAt = 0;
+      var pinging = false;
+      var target = null;
+      var opener = null;
+      var timers = [];
+
+      var wake = document.getElementById("wake");
+      var panel = wake.querySelector(".wake-panel");
+      var title = document.getElementById("wake-title");
+      var desc = document.getElementById("wake-desc");
+      var go = document.getElementById("wake-go");
+
+      function isReady() {
+        return readyAt > 0 && Date.now() - readyAt < FRESH_MS;
+      }
+
+      function ping() {
+        if (pinging || isReady()) return;
+        pinging = true;
+        var img = new Image();
+        var settled = false;
+        var timeout = setTimeout(function () { settle(false); }, ATTEMPT_MS);
+        function settle(ok) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timeout);
+          img.onload = img.onerror = null;
+          pinging = false;
+          if (ok) {
+            readyAt = Date.now();
+            if (target) arrive();
+          } else {
+            setTimeout(ping, RETRY_MS);
+          }
+        }
+        img.onload = function () { settle(img.naturalWidth > 0); };
+        img.onerror = function () { settle(false); };
+        img.referrerPolicy = "no-referrer";
+        img.src = PING + "?wake=" + Date.now();
+      }
+
+      function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+      function clearTimers() { while (timers.length) clearTimeout(timers.pop()); }
+
+      function open(link) {
+        target = link.href;
+        opener = link;
+        go.href = target;
+        go.hidden = true;
+        wake.classList.remove("is-ready");
+        title.textContent = "نجهّز النظام لك";
+        desc.textContent = "يستغرق ذلك عادةً أقل من دقيقة عند أول دخول. ستنتقل تلقائياً فور جاهزيته، فلا حاجة للضغط مرة أخرى.";
+        wake.hidden = false;
+        panel.focus();
+        later(35000, function () { desc.textContent = "ما زلنا نجهّزه، لحظات قليلة وتنتقل تلقائياً."; });
+        later(100000, function () {
+          desc.textContent = "يستغرق أطول من المعتاد. يمكنك الانتظار هنا، أو الفتح الآن وسيكتمل التحميل هناك.";
+          go.hidden = false;
+        });
+        ping();
+      }
+
+      function close() {
+        clearTimers();
+        wake.hidden = true;
+        target = null;
+        if (opener) opener.focus();
+        opener = null;
+      }
+
+      function arrive() {
+        clearTimers();
+        wake.classList.add("is-ready");
+        title.textContent = "النظام جاهز";
+        desc.textContent = "جارٍ الانتقال…";
+        var dest = target;
+        setTimeout(function () { window.location.assign(dest); }, 350);
+      }
+
+      document.addEventListener("click", function (e) {
+        var link = e.target.closest && e.target.closest("a[data-app]");
+        if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (isReady()) return; // مستيقظ: انتقال عادي فوري
+        e.preventDefault();
+        open(link);
+      });
+      document.getElementById("wake-cancel").addEventListener("click", close);
+      wake.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") close();
+        if (e.key === "Tab") {
+          // إبقاء التركيز داخل النافذة
+          var items = [].filter.call(wake.querySelectorAll("button, a[href]"), function (el) { return !el.hidden; });
+          if (!items.length) return;
+          var first = items[0], last = items[items.length - 1];
+          if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+      // العودة بزر الرجوع من النظام: الصفحة تُستعاد كما كانت، فتُغلق النافذة
+      window.addEventListener("pageshow", function (e) { if (e.persisted && !wake.hidden) close(); });
+
+      // الإيقاظ يبدأ فور فتح الصفحة: الزائر يقرأ والنظام يستيقظ في الخلفية
+      ping();
+    })();
+  </script>
+</body>
+</html>
